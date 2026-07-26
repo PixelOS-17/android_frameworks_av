@@ -138,6 +138,11 @@ cc_library_shared {
         "include",
     ],
 
+    cflags: select(soong_config_variable("stagefright", "target_use_legacy_mediacodecbuffer_setrange"), {
+        true: ["-DUSE_LEGACY_MEDIACODECBUFFER_SETRANGE"],
+        default: [],
+    }),
+
     sanitize: {
         misc_undefined: [
             "signed-integer-overflow",
